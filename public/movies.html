@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinema & TV Series Downloader | Kavidu Maduranga</title>
+  <meta name="description" content="Search and stream or download HD movies and TV series built by Kavidu Maduranga.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link"><span>02.</span> Media Downloader</a></li>
+          <li><a href="movies.html" class="nav-link active"><span>03.</span> Cinema & TV</a></li>
+          <li><a href="tools.html" class="nav-link"><span>04.</span> Cyber Tools</a></li>
+          <li><a href="ctf.html" class="nav-link"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="movies.html" class="mobile-nav-link active">🎬 Cinema & TV Series Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link">🛠️ Cyber Security Suite</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <span class="cyber-badge green">HD MOVIES & TV SERIES ENGINE</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Cinema & TV Series <span class="text-gradient">Downloader</span></h1>
+      <p class="text-muted" style="max-width: 650px; margin: 0 auto;">
+        Search any movie or TV series title to retrieve HD streaming players, direct 1080p download mirrors, and torrent links.
+      </p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="cyber-card" style="margin-bottom: 2.5rem; max-width: 750px; margin-left: auto; margin-right: auto;">
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <input type="text" id="movie-search-input" class="cyber-input" style="flex: 1; min-width: 240px;" placeholder="Type movie or TV show title (e.g. Inception, Avatar, Breaking Bad)..." value="Avatar" autocomplete="off">
+        <button id="movie-search-btn" class="cyber-btn">⚡ Search Cinema</button>
+      </div>
+      <div id="movie-status" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem;"></div>
+    </div>
+
+    <!-- Movie Player Container -->
+    <div id="player-modal" class="cyber-card" style="display: none; margin-bottom: 2.5rem;">
+      <div class="card-header">
+        <h3 id="player-title" class="card-title">🎬 Stream & Download Player</h3>
+        <button onclick="closePlayer()" class="cyber-btn cyber-btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">✕ Close Player</button>
+      </div>
+
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber); margin-bottom: 1.25rem;">
+        <iframe id="video-iframe" src="" style="position: absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe>
+      </div>
+
+      <div id="download-servers-list" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
+    </div>
+
+    <!-- Movie Results Grid -->
+    <section>
+      <div class="card-header" style="margin-bottom: 1.5rem;">
+        <h2 class="card-title">📽️ Search Results Catalog</h2>
+        <span class="cyber-badge purple">OPEN CINEMA ENGINE</span>
+      </div>
+
+      <div id="movies-grid" class="grid-4">
+        <div style="color: var(--text-dim); text-align: center; grid-column: 1 / -1; padding: 2rem;">
+          Enter a title above to search for movies or TV series.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/movies.js"></script>
+</body>
+</html>

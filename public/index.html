@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kavidu Maduranga | Cybersecurity Portfolio & Tools</title>
+  <meta name="description" content="Personal website of Kavidu Maduranga - 17-year-old cybersecurity enthusiast & developer from Sri Lanka featuring media downloaders, movie streaming, and cyber tools.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link"><span>02.</span> Media Downloader</a></li>
+          <li><a href="movies.html" class="nav-link"><span>03.</span> Cinema & TV</a></li>
+          <li><a href="tools.html" class="nav-link"><span>04.</span> Cyber Tools</a></li>
+          <li><a href="ctf.html" class="nav-link"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link active">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="movies.html" class="mobile-nav-link">🎬 Cinema & TV Series Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link">🛠️ Cyber Security Suite</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+    
+    <section class="hero-section">
+      <div>
+        <div class="cyber-badge green" style="margin-bottom: 1rem;">🇱🇰 Sri Lanka • Age 17 • Cyber Security</div>
+        <h1 class="hero-title">Kavidu <span class="text-gradient">Maduranga</span></h1>
+        <p class="hero-subtitle">
+          Welcome to my official digital hub. I am a 17-year-old developer & cybersecurity enthusiast from Sri Lanka building media download tools, cinema search engines, and ethical security utilities.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="movies.html" class="cyber-btn">🎬 Search Movies & TV</a>
+          <a href="downloader.html" class="cyber-btn cyber-btn-secondary">📥 TikTok & YT Downloader</a>
+        </div>
+      </div>
+
+      <div class="cyber-card profile-card">
+        <div class="profile-avatar">👨‍💻</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Kavidu Maduranga</h3>
+        <p class="text-muted" style="font-size: 0.95rem; margin-bottom: 1.25rem;">Ethical Hacking & Web Applications</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; text-align: left; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">AGE</span>
+            <strong style="color: var(--neon-cyan)">17 Years Old</strong>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">LOCATION</span>
+            <strong style="color: var(--neon-green)">Sri Lanka 🇱🇰</strong>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">TIME ZONE</span>
+            <strong id="sl-clock" style="color: var(--neon-purple); font-family: var(--font-mono); font-size: 0.85rem;">--:--:--</strong>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-dim); display: block;">PRIMARY INTEREST</span>
+            <strong style="color: #fff">Cybersecurity</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3.5rem;">
+      <div class="card-header">
+        <h2 class="card-title"><span class="text-cyan">&gt;_</span> Interactive Cyber Console</h2>
+        <span class="cyber-badge">SHELL v3.0</span>
+      </div>
+      
+      <div class="terminal-container">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">kavidu@cyber-hub: ~ (bash)</span>
+          <span style="font-size: 0.75rem; color: var(--neon-green)">OPEN ACCESS</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="terminal-line"><span class="text-green">=======================================================</span></div>
+          <div class="terminal-line"><span class="text-cyan">  KAVIDU MADURANGA // CYBER LABS TERMINAL INTERFACE</span></div>
+          <div class="terminal-line"><span class="text-green">=======================================================</span></div>
+          <div class="terminal-line">Type <span class="text-cyan">'help'</span> to see available commands or <span class="text-cyan">'about'</span> to read profile info.</div>
+        </div>
+        <div style="padding: 0.75rem 1.25rem; background: #080c18; border-top: 1px solid rgba(255,255,255,0.05);" class="terminal-input-wrapper">
+          <span class="terminal-prompt">kavidu@cyber-hub:~$</span>
+          <input type="text" id="terminal-input" class="terminal-input" placeholder="Type a command (e.g. help, skills, tools, about)..." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">📥 TikTok & YT Downloader</h3>
+          <span class="cyber-badge green">POPULAR</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Download TikTok videos with <strong>zero watermark</strong> and extract high-resolution YouTube videos & audio directly.
+        </p>
+        <a href="downloader.html" class="text-cyan" style="font-size: 0.9rem; font-weight: 600;">Launch Downloader →</a>
+      </div>
+
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🎬 Cinema & TV Series</h3>
+          <span class="cyber-badge purple">NEW ENGINE</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Search any movie or TV show title to access HD streaming players, direct 1080p download links, and torrent mirrors.
+        </p>
+        <a href="movies.html" class="text-cyan" style="font-size: 0.9rem; font-weight: 600;">Search Movies & TV →</a>
+      </div>
+
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🛠️ Cyber Tools Suite</h3>
+          <span class="cyber-badge">7 TOOLS</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Password entropy analyzer, CIDR subnet calculator, zero-width text steganography, hash cracker, and IP locator.
+        </p>
+        <a href="tools.html" class="text-cyan" style="font-size: 0.9rem; font-weight: 600;">Access Cyber Suite →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

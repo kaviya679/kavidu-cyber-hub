@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Vault & Threat Inspector | Kavidu Maduranga</title>
+  <meta name="description" content="Securely upload files, inspect cryptographic hashes, check threat indicators, and access uploaded files catalog built by Kavidu Maduranga.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📁</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link"><span>02.</span> Media Downloader</a></li>
+          <li><a href="tools.html" class="nav-link"><span>03.</span> Cyber Tools</a></li>
+          <li><a href="uploader.html" class="nav-link active"><span>04.</span> File Vault</a></li>
+          <li><a href="ctf.html" class="nav-link"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link">🛠️ Cyber Security Suite</a></li>
+      <li><a href="uploader.html" class="mobile-nav-link active">📁 File Vault & Threat Scanner</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <span class="cyber-badge green">SECURE FILE PORTAL</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">File Vault & <span class="text-gradient">Threat Scanner</span></h1>
+      <p class="text-muted" style="max-width: 650px; margin: 0 auto;">
+        Upload files to Kavidu's secure vault. Automatically computes cryptographic MD5 and SHA-256 integrity hashes and scans file headers for threat analysis.
+      </p>
+    </div>
+
+    <!-- Drag & Drop Uploader Area -->
+    <div class="cyber-card" style="margin-bottom: 2.5rem; text-align: center; padding: 3rem 2rem;">
+      <div id="dropzone" style="border: 2px dashed var(--border-cyber); border-radius: var(--radius-md); padding: 3rem 1.5rem; cursor: pointer; transition: all 0.3s;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">📤</div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Drag & Drop File Here to Upload</h3>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">Or click anywhere in this box to browse files from your device</p>
+        <button class="cyber-btn" onclick="document.getElementById('file-input').click(); event.stopPropagation();">Browse Local Files</button>
+        <input type="file" id="file-input" style="display: none;">
+      </div>
+
+      <div style="margin-top: 1rem; width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+        <div id="upload-progress" style="width: 0%; height: 100%; background: var(--neon-cyan); transition: width 0.3s;"></div>
+      </div>
+      <div id="upload-status" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.9rem;"></div>
+    </div>
+
+    <!-- Security Metadata Inspection Result Card -->
+    <div id="inspect-result-card" class="cyber-card" style="display: none; margin-bottom: 2.5rem;">
+      <div class="card-header">
+        <h3 class="card-title">🔬 Security Threat Analysis & File Metadata</h3>
+        <span class="cyber-badge green">INSPECTED</span>
+      </div>
+
+      <div class="grid-2" style="font-family: var(--font-mono); font-size: 0.85rem;">
+        <div>
+          <div style="margin-bottom: 0.6rem;"><strong class="text-cyan">File Name:</strong> <span id="insp-filename"></span></div>
+          <div style="margin-bottom: 0.6rem;"><strong class="text-cyan">File Size:</strong> <span id="insp-size"></span></div>
+          <div style="margin-bottom: 0.6rem;"><strong class="text-cyan">MIME Content Type:</strong> <span id="insp-type"></span></div>
+        </div>
+        <div>
+          <div style="margin-bottom: 0.6rem;"><strong class="text-purple">MD5 Hash:</strong> <span id="insp-md5"></span></div>
+          <div style="margin-bottom: 0.6rem;"><strong class="text-green">SHA-256 Hash:</strong> <span id="insp-sha256" style="word-break: break-all;"></span></div>
+          <div><strong class="text-cyan">Security Status:</strong> <span id="insp-status" class="cyber-badge"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vault Files Catalog -->
+    <section>
+      <div class="card-header" style="margin-bottom: 1.5rem;">
+        <h2 class="card-title">🗄️ Uploaded Vault Files Catalog</h2>
+        <button onclick="loadUploadedFilesList()" class="cyber-btn cyber-btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">🔄 Refresh</button>
+      </div>
+
+      <div id="files-catalog-list">
+        <div style="color: var(--text-dim); text-align: center; padding: 2rem;">Loading vault files...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/uploader.js"></script>
+</body>
+</html>

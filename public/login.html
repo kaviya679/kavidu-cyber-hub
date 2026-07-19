@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Kavidu Maduranga Cyber Hub</title>
+  <meta name="description" content="Secure Login Portal for Kavidu Maduranga Personal Cybersecurity Hub.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem;">
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <div class="cyber-card" style="width: 100%; max-width: 440px; padding: 2.5rem 2rem; box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);">
+    
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🛡️</div>
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.25rem;">Cyber Hub <span class="text-gradient">Login</span></h2>
+      <p class="text-muted" style="font-size: 0.9rem;">Authentication required to enter Kavidu's portal</p>
+    </div>
+
+    <form id="login-form">
+      <div style="margin-bottom: 1.25rem;">
+        <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-mono);">USERNAME</label>
+        <input type="text" id="login-username" class="cyber-input" placeholder="e.g. kavidu or guest" required autocomplete="username">
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-mono);">PASSWORD</label>
+        <input type="password" id="login-password" class="cyber-input" placeholder="••••••••••••" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="login-btn" class="cyber-btn" style="width: 100%;">
+        ⚡ Authenticate & Enter
+      </button>
+    </form>
+
+    <div id="login-status" style="margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; text-align: center;"></div>
+
+    <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); text-align: center;">
+      Authorized Accounts: <span class="text-cyan">kavidu</span> & <span class="text-green">guest</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Matrix Background
+      const canvas = document.getElementById('matrix-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        const chars = '01CYBER10';
+        const fontSize = 14;
+        const columns = Math.floor(width / fontSize);
+        const drops = Array(columns).fill(1);
+        function draw() {
+          ctx.fillStyle = 'rgba(7, 10, 18, 0.08)';
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = '#00e5ff';
+          ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
+          for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+          }
+        }
+        setInterval(draw, 50);
+      }
+
+      // Handle Login Form
+      const form = document.getElementById('login-form');
+      const statusMsg = document.getElementById('login-status');
+      const btn = document.getElementById('login-btn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        statusMsg.innerHTML = '<span class="text-cyan">⚡ Verifying security credentials...</span>';
+        btn.disabled = true;
+
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            statusMsg.innerHTML = '<span style="color: var(--neon-green)">✅ Authentication Granted! Redirecting...</span>';
+            // Save Token in LocalStorage & Cookie
+            localStorage.setItem('cyber_token', data.token);
+            localStorage.setItem('cyber_user', JSON.stringify(data.user));
+            document.cookie = `cyber_token=${data.token}; path=/; max-age=86400; SameSite=Lax`;
+            
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 800);
+          } else {
+            statusMsg.innerHTML = `<span style="color: var(--neon-red)">❌ ${data.error || 'Access Denied.'}</span>`;
+          }
+        } catch (err) {
+          statusMsg.innerHTML = `<span style="color: var(--neon-red)">❌ Connection Error: ${err.message}</span>`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

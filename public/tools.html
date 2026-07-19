@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Security Suite | Kavidu Maduranga</title>
+  <meta name="description" content="Password strength analyzer, hash generator/cracker, CIDR calculator, text steganography encoder, IP lookup tool, and XSS sandbox by Kavidu Maduranga.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link"><span>02.</span> Media Downloader</a></li>
+          <li><a href="movies.html" class="nav-link"><span>03.</span> Cinema & TV</a></li>
+          <li><a href="tools.html" class="nav-link active"><span>04.</span> Cyber Tools</a></li>
+          <li><a href="ctf.html" class="nav-link"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="movies.html" class="mobile-nav-link">🎬 Cinema & TV Series Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link active">🛠️ Cyber Security Suite</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <span class="cyber-badge purple">ETHICAL SECURITY & NETWORK SUITE</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Cyber Security <span class="text-gradient">Tools Suite</span></h1>
+      <p class="text-muted" style="max-width: 650px; margin: 0 auto;">
+        Interactive diagnostic tools designed by Kavidu Maduranga for testing password entropy, calculating cryptographic hashes, CIDR subnetting, steganography encoding, and IP network resolution.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 2rem;">
+
+      <!-- Tool 1: Password Entropy & Strength Analyzer -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🔑 Password Entropy & Crack Time</h3>
+          <span class="cyber-badge green">ANALYZER</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Calculate password entropy (bits) and estimate cracking time against brute-force attacks.
+        </p>
+
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="pass-input" class="cyber-input" placeholder="Type a password to test..." autocomplete="off">
+        </div>
+
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber); margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.4rem;">
+            <span class="text-muted">Entropy Score:</span>
+            <strong id="pass-entropy" class="text-cyan">0 bits</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.75rem;">
+            <span class="text-muted">Estimated Crack Time:</span>
+            <strong id="pass-crack-time" class="text-green">Instant</strong>
+          </div>
+          <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+            <div id="pass-meter" style="width: 0%; height: 100%; background: var(--neon-red); transition: all 0.3s;"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <input type="range" id="pass-length-range" min="8" max="32" value="16" style="flex: 1; accent-color: var(--neon-cyan);">
+          <span style="font-family: var(--font-mono); font-size: 0.85rem;" id="pass-length-val">16</span>
+          <button id="pass-gen-btn" class="cyber-btn" style="padding: 0.6rem 1rem; font-size: 0.8rem;">🎲 Generate Strong</button>
+        </div>
+      </div>
+
+      <!-- Tool 2: Cryptographic Hash Generator -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">⚡ Hash Generator</h3>
+          <span class="cyber-badge">CRYPTO</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Real-time computation of MD5, SHA-1, and SHA-256 cryptographic message digests.
+        </p>
+
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="hash-text-input" class="cyber-input" placeholder="Type text to generate hashes..." autocomplete="off">
+        </div>
+
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.4); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <div style="margin-bottom: 0.6rem; word-break: break-all;">
+            <span style="color: var(--neon-cyan)">MD5:</span> <span id="out-md5" class="text-muted">-</span>
+          </div>
+          <div style="margin-bottom: 0.6rem; word-break: break-all;">
+            <span style="color: var(--neon-purple)">SHA-1:</span> <span id="out-sha1" class="text-muted">-</span>
+          </div>
+          <div style="word-break: break-all;">
+            <span style="color: var(--neon-green)">SHA-256:</span> <span id="out-sha256" class="text-muted">-</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NEW TOOL ROW: Subnet CIDR Calculator & Steganography Encoder -->
+    <div class="grid-2" style="margin-bottom: 2rem;">
+
+      <!-- Tool 3: Subnet CIDR Calculator -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🌐 Subnet CIDR Calculator</h3>
+          <span class="cyber-badge green">NETWORKING</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Calculate IP range, subnet mask, broadcast IP, and total usable hosts from a CIDR notation.
+        </p>
+
+        <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem;">
+          <input type="text" id="cidr-input" class="cyber-input" placeholder="e.g. 192.168.1.1/24 or 10.0.0.0/16" value="192.168.1.1/24" autocomplete="off">
+          <button id="cidr-btn" class="cyber-btn" style="white-space: nowrap;">⚡ Calculate</button>
+        </div>
+
+        <div id="cidr-results" style="font-family: var(--font-mono); font-size: 0.85rem; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <div><strong class="text-cyan">Subnet Mask:</strong> 255.255.255.0</div>
+          <div><strong class="text-cyan">Network IP:</strong> 192.168.1.0</div>
+          <div><strong class="text-cyan">Broadcast IP:</strong> 192.168.1.255</div>
+          <div><strong class="text-green">Usable Hosts:</strong> 254 Hosts</div>
+        </div>
+      </div>
+
+      <!-- Tool 4: Steganography Hidden Text Encoder -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🕵️ Zero-Width Text Steganography</h3>
+          <span class="cyber-badge purple">STEGANO</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Hide a secret message inside ordinary visible text using invisible zero-width Unicode characters.
+        </p>
+
+        <div style="margin-bottom: 0.75rem;">
+          <input type="text" id="steg-cover" class="cyber-input" placeholder="Visible Cover Text (e.g. Hello World)" value="Hello World">
+        </div>
+        <div style="margin-bottom: 0.75rem;">
+          <input type="text" id="steg-secret" class="cyber-input" placeholder="Secret Message (e.g. Top Secret 2026)" value="Top Secret Kavidu">
+        </div>
+
+        <button id="steg-encode-btn" class="cyber-btn" style="width: 100%; margin-bottom: 1rem;">🔒 Encode Secret Into Text</button>
+
+        <div id="steg-output" style="font-family: var(--font-mono); font-size: 0.85rem; padding: 0.75rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border: 1px solid var(--border-cyber); word-break: break-all;">
+          <span class="text-muted">Encoded steganographic text will appear here.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Tool 5: Dictionary Hash Cracker -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">🔓 Dictionary Hash Cracker</h3>
+          <span class="cyber-badge purple">DICTIONARY</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Simulate a dictionary attack against a hash string to recover common passwords.
+        </p>
+
+        <div style="margin-bottom: 0.75rem; display: flex; gap: 0.5rem;">
+          <select id="crack-type" class="cyber-input" style="width: 120px; padding: 0.6rem 0.5rem;">
+            <option value="md5">MD5</option>
+            <option value="sha256">SHA-256</option>
+            <option value="sha1">SHA-1</option>
+          </select>
+          <input type="text" id="crack-hash-input" class="cyber-input" placeholder="Paste hash string..." autocomplete="off">
+        </div>
+
+        <button id="crack-btn" class="cyber-btn" style="width: 100%; margin-bottom: 1rem;">⚡ Run Dictionary Crack</button>
+
+        <div id="crack-result" style="font-family: var(--font-mono); font-size: 0.85rem; padding: 0.75rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <span class="text-muted">Enter a hash to test (e.g. MD5 for 'admin': 21232f297a57a5a743894a0e4a801fc3).</span>
+        </div>
+      </div>
+
+      <!-- Tool 6: Public IP & Geolocation Inspector -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h3 class="card-title">📡 Public IP Geolocation</h3>
+          <span class="cyber-badge green">NETWORK</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Resolve your current public IP address, network service provider (ISP), and geographical origin.
+        </p>
+
+        <button id="ip-lookup-btn" class="cyber-btn" style="width: 100%; margin-bottom: 1rem;">🌐 Resolve IP Details</button>
+
+        <div id="ip-data-display" style="padding: 1rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <span class="text-muted">Click the button above to inspect your public IP routing details.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tool 7: XSS & Code Injection Security Sandbox -->
+    <section class="cyber-card" style="margin-top: 2rem;">
+      <div class="card-header">
+        <h3 class="card-title">🛡️ XSS & Code Sanitization Visualizer</h3>
+        <span class="cyber-badge">EDUCATIONAL</span>
+      </div>
+      <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">
+        See live how malicious payload scripts (e.g. <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>) are rendered raw vs safely escaped HTML.
+      </p>
+
+      <div style="margin-bottom: 1rem;">
+        <input type="text" id="payload-input" class="cyber-input" placeholder="Type a payload (e.g. <script>alert('XSS')</script> or ' OR 1=1 --)..." autocomplete="off">
+      </div>
+
+      <div class="grid-2" style="font-family: var(--font-mono); font-size: 0.85rem;">
+        <div style="background: rgba(255,0,85,0.08); padding: 1rem; border: 1px solid var(--neon-red); border-radius: var(--radius-sm);">
+          <strong style="color: var(--neon-red); display: block; margin-bottom: 0.4rem;">❌ Unsanitized Raw Output:</strong>
+          <div id="payload-raw-out" style="word-break: break-all; color: #fff;">(Empty Payload)</div>
+        </div>
+        <div style="background: rgba(0,255,102,0.08); padding: 1rem; border: 1px solid var(--neon-green); border-radius: var(--radius-sm);">
+          <strong style="color: var(--neon-green); display: block; margin-bottom: 0.4rem;">✅ Escaped Safe HTML Entity Output:</strong>
+          <div id="payload-safe-out" style="word-break: break-all; color: #fff;">(Escaped Safe Code)</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

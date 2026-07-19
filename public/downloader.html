@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Downloader | TikTok No Watermark & YouTube - Kavidu Maduranga</title>
+  <meta name="description" content="Download TikTok videos without watermark and download YouTube videos in HD MP4 or MP3 audio format built by Kavidu Maduranga.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📥</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link active"><span>02.</span> Media Downloader</a></li>
+          <li><a href="tools.html" class="nav-link"><span>03.</span> Cyber Tools</a></li>
+          <li><a href="uploader.html" class="nav-link"><span>04.</span> File Vault</a></li>
+          <li><a href="ctf.html" class="nav-link"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link active">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link">🛠️ Cyber Security Suite</a></li>
+      <li><a href="uploader.html" class="mobile-nav-link">📁 File Vault & Threat Scanner</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+    
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <span class="cyber-badge green">HIGH SPEED MEDIA ENGINE</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">TikTok & YouTube <span class="text-gradient">Downloader</span></h1>
+      <p class="text-muted" style="max-width: 650px; margin: 0 auto;">
+        Paste any public TikTok or YouTube video link below to parse and download watermark-free MP4 videos or extracted MP3 audio.
+      </p>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- TikTok Downloader Card -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h2 class="card-title">🎵 TikTok Downloader</h2>
+          <span class="cyber-badge green">NO WATERMARK</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Extract direct HD TikTok video streams with the watermark completely removed.
+        </p>
+
+        <div style="margin-bottom: 1.25rem;">
+          <input type="text" id="tt-url-input" class="cyber-input" placeholder="Paste TikTok video URL (e.g. https://vm.tiktok.com/...)" autocomplete="off">
+        </div>
+
+        <button id="tt-download-btn" class="cyber-btn" style="width: 100%;">
+          ⚡ Remove Watermark & Fetch Video
+        </button>
+
+        <div id="tt-status" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; display: none;"></div>
+
+        <!-- TikTok Result Preview Card -->
+        <div id="tt-result-card" style="display: none; margin-top: 1.5rem; background: rgba(0,0,0,0.4); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <img id="tt-cover" src="" alt="TikTok Cover" style="width: 80px; height: 110px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-cyber);">
+            <div>
+              <h4 id="tt-title" style="font-size: 1rem; color: #fff; margin-bottom: 0.25rem;"></h4>
+              <p id="tt-author" class="text-cyan" style="font-size: 0.85rem; font-weight: bold;"></p>
+              <p id="tt-stats" class="text-muted" style="font-size: 0.75rem; margin-top: 0.4rem;"></p>
+            </div>
+          </div>
+          <div style="margin-top: 1.25rem;">
+            <a id="tt-file-link" href="#" class="cyber-btn" style="width: 100%; text-align: center;">
+              📥 Download No-Watermark MP4
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Downloader Card -->
+      <div class="cyber-card">
+        <div class="card-header">
+          <h2 class="card-title">📺 YouTube Downloader</h2>
+          <span class="cyber-badge purple">YT-DLP CORE</span>
+        </div>
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Download YouTube videos or extract MP3 audio streams using our server backend wrapper.
+        </p>
+
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="yt-url-input" class="cyber-input" placeholder="Paste YouTube link (e.g. https://youtu.be/...)" autocomplete="off">
+        </div>
+
+        <div style="margin-bottom: 1.25rem; display: flex; gap: 1rem; align-items: center;">
+          <label style="font-size: 0.85rem; color: var(--text-muted);">Format:</label>
+          <select id="yt-format" class="cyber-input" style="padding: 0.6rem 1rem;">
+            <option value="mp4">🎬 HD Video (MP4)</option>
+            <option value="mp3">🎵 Audio Only (MP3)</option>
+          </select>
+        </div>
+
+        <button id="yt-download-btn" class="cyber-btn" style="width: 100%;">
+          🔍 Process YouTube Video
+        </button>
+
+        <div id="yt-status" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; display: none;"></div>
+
+        <!-- YouTube Result Preview Card -->
+        <div id="yt-result-card" style="display: none; margin-top: 1.5rem; background: rgba(0,0,0,0.4); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-cyber);">
+          <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+            <img id="yt-thumb" src="" alt="YT Thumbnail" style="width: 120px; height: 70px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-cyber);">
+            <div style="flex: 1;">
+              <h4 id="yt-title" style="font-size: 0.95rem; color: #fff; margin-bottom: 0.25rem;"></h4>
+              <p id="yt-channel" class="text-muted" style="font-size: 0.8rem;"></p>
+              <p id="yt-duration" class="text-green" style="font-size: 0.8rem; font-weight: bold;"></p>
+            </div>
+          </div>
+          <div style="margin-top: 1.25rem;">
+            <button id="yt-process-btn" class="cyber-btn" style="width: 100%;">
+              📥 Download Extracted File
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/downloader.js"></script>
+</body>
+</html>

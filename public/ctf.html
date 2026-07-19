@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & CTF Quest | Kavidu Maduranga</title>
+  <meta name="description" content="Solve the cipher CTF challenge to send an encrypted message to Kavidu Maduranga. Credits & profile details.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚩</text></svg>">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <header class="cyber-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>KM<span class="text-cyan">//</span>CYBER.LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span>01.</span> Home</a></li>
+          <li><a href="downloader.html" class="nav-link"><span>02.</span> Media Downloader</a></li>
+          <li><a href="tools.html" class="nav-link"><span>03.</span> Cyber Tools</a></li>
+          <li><a href="uploader.html" class="nav-link"><span>04.</span> File Vault</a></li>
+          <li><a href="ctf.html" class="nav-link active"><span>05.</span> Contact / CTF</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">🏠 Home (Terminal & Bio)</a></li>
+      <li><a href="downloader.html" class="mobile-nav-link">📥 TikTok & YouTube Downloader</a></li>
+      <li><a href="tools.html" class="mobile-nav-link">🛠️ Cyber Security Suite</a></li>
+      <li><a href="uploader.html" class="mobile-nav-link">📁 File Vault & Threat Scanner</a></li>
+      <li><a href="ctf.html" class="mobile-nav-link active">🚩 Contact / CTF Quest</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <span class="cyber-badge green">INTERACTIVE SECURITY CHALLENGE</span>
+      <h1 style="font-size: 2.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Cyber CTF Quest & <span class="text-gradient">Contact</span></h1>
+      <p class="text-muted" style="max-width: 650px; margin: 0 auto;">
+        To contact Kavidu Maduranga, solve the cipher challenge below to retrieve the decryption token and unlock the secure direct messaging terminal!
+      </p>
+    </div>
+
+    <!-- CTF Challenge Card -->
+    <div class="cyber-card" style="margin-bottom: 2.5rem;">
+      <div class="card-header">
+        <h2 class="card-title">🚩 Capture The Flag (CTF) Challenge 0x01</h2>
+        <span class="cyber-badge purple">CIPHER QUEST</span>
+      </div>
+
+      <p class="text-muted" style="font-size: 0.95rem; margin-bottom: 1.25rem;">
+        Decrypt the following Base64 encoded cipher token to unlock the contact form:
+      </p>
+
+      <div style="font-family: var(--font-mono); background: #070a12; padding: 1.25rem; border-radius: var(--radius-sm); border: 1px dashed var(--neon-cyan); margin-bottom: 1.25rem; font-size: 1.1rem; color: var(--neon-cyan); word-break: break-all; text-align: center;">
+        S0FWSURVLU1BRFVSQU5HQS0yMDI2LUNZQlJFQ1JFVA==
+      </div>
+
+      <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+        💡 <em>Hint: Decode the string above using Base64, or inspect the browser developer console (F12) for the secret debug token!</em>
+      </p>
+
+      <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+        <input type="text" id="ctf-token-input" class="cyber-input" placeholder="Enter decrypted token here..." autocomplete="off">
+        <button id="ctf-check-btn" class="cyber-btn" style="white-space: nowrap;">🔓 Submit Key</button>
+      </div>
+
+      <div id="ctf-result" style="font-family: var(--font-mono); font-size: 0.9rem;"></div>
+    </div>
+
+    <!-- Unlocked Contact Form -->
+    <div id="unlocked-contact-form" class="cyber-card" style="display: none; margin-bottom: 2.5rem;">
+      <div class="card-header">
+        <h3 class="card-title">✉️ Direct Encrypted Message to Kavidu Maduranga</h3>
+        <span class="cyber-badge green">RSA-4096 ENCRYPTED</span>
+      </div>
+
+      <form id="cyber-contact-form">
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem;">Your Name / Alias:</label>
+          <input type="text" id="contact-name" class="cyber-input" placeholder="e.g. Neo or Security Researcher" required>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem;">Encrypted Message:</label>
+          <textarea id="contact-msg" class="cyber-input" rows="4" placeholder="Type your message to Kavidu..." required></textarea>
+        </div>
+
+        <button type="submit" class="cyber-btn" style="width: 100%;">
+          📡 Transmit Encrypted Message
+        </button>
+      </form>
+
+      <div id="contact-status" style="margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.9rem; text-align: center;"></div>
+    </div>
+
+    <!-- Official Credit Section -->
+    <section class="cyber-card" style="text-align: center; background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(189, 0, 255, 0.08)); border-color: var(--neon-cyan);">
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.75rem;">Website Ownership & Credits</h2>
+      <p style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 1rem;">
+        This custom cybersecurity personal website was built for and created by:
+      </p>
+      <div style="display: inline-block; background: rgba(0,0,0,0.5); padding: 1rem 2rem; border-radius: var(--radius-md); border: 1px solid var(--neon-cyan); margin-bottom: 1rem;">
+        <h3 style="font-size: 1.6rem; color: var(--neon-cyan);">Kavidu Maduranga</h3>
+        <div style="font-family: var(--font-mono); color: var(--neon-green); font-size: 0.9rem; margin-top: 0.25rem;">
+          Age: 17 • Country: Sri Lanka 🇱🇰 • Specialization: Cybersecurity
+        </div>
+      </div>
+      <p class="text-muted" style="font-size: 0.85rem;">
+        All rights reserved © 2026 Kavidu Maduranga. Built with Vanilla HTML, CSS, JavaScript, and Node.js.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="cyber-footer">
+    <div>KM // CYBER LABS • Designed & Developed for <strong>Kavidu Maduranga</strong></div>
+    <div class="footer-credit">© 2026 Kavidu Maduranga (17) • Sri Lanka 🇱🇰</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/ctf.js"></script>
+</body>
+</html>

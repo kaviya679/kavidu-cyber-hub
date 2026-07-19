@@ -1,0 +1,24 @@
+{
+  "name": "kavidu-cyber-hub",
+  "version": "1.0.0",
+  "description": "Personal Website & Cybersecurity Tools Hub for Kavidu Maduranga",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "cybersecurity",
+    "kavidu",
+    "portfolio",
+    "downloader",
+    "file-vault"
+  ],
+  "author": "Kavidu Maduranga",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
